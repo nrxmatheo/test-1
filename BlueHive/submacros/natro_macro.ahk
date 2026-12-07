@@ -3650,7 +3650,7 @@ return
 ; The original Natro controls stay intact: the sidebar only navigates those
 ; controls, so all existing event handlers and macro settings remain in use.
 bh_ShiftNewControls() {
-    global MainGui, bh_shiftedControls
+    global MainGui, bh_shiftedControls, bh_themeControls
     if !IsSet(bh_shiftedControls)
         bh_shiftedControls := Map()
     for hwnd, ctrl in MainGui {
@@ -3661,13 +3661,23 @@ bh_ShiftNewControls() {
         ; giving every tab the same larger content area.
         ctrl.Move(Round(190 + x * 1.25), Round(40 + y * 1.45), Max(1, Round(w * 1.25)), Max(1, Round(h * 1.25)))
         bh_shiftedControls[hwnd] := true
+        if IsSet(bh_themeControls) {
+            bh_themeControls[hwnd] := MainGui.Hwnd
+            if (ctrl.Type = "CheckBox" || ctrl.Type = "Radio" || ctrl.Type = "GroupBox")
+                try DllCall("uxtheme\SetWindowTheme", "ptr", hwnd, "str", "", "str", "")
+        }
     }
 }
 
 bh_CreateSidebar() {
-    global MainGui, TabCtrl, bh_shiftedControls
+    global MainGui, TabCtrl, bh_shiftedControls, bh_themeControls
     TabCtrl.UseTab()
+    MainGui.BackColor := "15101E"
+    bh_themeControls := Map()
     bh_ShiftNewControls()
+    OnMessage(0x138, bh_ThemeControl) ; static text and checkboxes
+    OnMessage(0x133, bh_ThemeControl) ; editable controls
+    OnMessage(0x135, bh_ThemeControl) ; buttons and group boxes
     ; The three macro buttons remain the original clickable controls.
     MainGui["StartButton"].Move(14, 412, 150, 24)
     MainGui["PauseButton"].Move(14, 440, 72, 24)
@@ -3693,13 +3703,44 @@ bh_CreateSidebar() {
     }
     config := MainGui.Add("Text", "x10 y338 w155 h26 Background6834A2 +0x200 Center", "CONFIGS")
     config.OnEvent("Click", bh_OpenConfigs)
-    MainGui.SetFont("s13 c513277 Bold", "Segoe UI")
-    MainGui.Add("Text", "x192 y8 w550 h27 vBHPageTitle", "Gather")
+    MainGui.SetFont("s13 cF3EAFF Bold", "Segoe UI")
+    MainGui.Add("Text", "x192 y8 w550 h27 Background15101E vBHPageTitle", "Gather")
+    ; Put a dark panel above the native tab background but below the original
+    ; controls. The original tab still controls which page is visible.
+    panel := MainGui.Add("Text", "x190 y40 w625 h363 Background15101E")
+    DllCall("SetWindowPos", "ptr", panel.Hwnd, "ptr", 1, "int", 0, "int", 0, "int", 0, "int", 0, "uint", 0x13)
+    DllCall("SetWindowPos", "ptr", TabCtrl.Hwnd, "ptr", 1, "int", 0, "int", 0, "int", 0, "int", 0, "uint", 0x13)
     ; Record the sidebar so that a later Advanced tab creation only moves new
     ; legacy controls, never the sidebar itself.
     for hwnd, ctrl in MainGui
         bh_shiftedControls[hwnd] := true
     MainGui.SetFont("s8 cDefault Norm", "Tahoma")
+}
+
+; Only paint the original controls belonging to MainGui. Other Natro dialogs
+; retain their own handlers, including the Auto-Jelly editor.
+bh_ThemeControl(wParam, lParam, msg, hwnd) {
+    global MainGui, bh_themeControls
+    static brush := DllCall("gdi32\CreateSolidBrush", "uint", 0x001E1015, "ptr")
+    if !IsSet(bh_themeControls) || !bh_themeControls.Has(lParam)
+        return
+    if (DllCall("GetParent", "ptr", lParam, "ptr") != bh_themeControls[lParam])
+        return
+    DllCall("gdi32\SetTextColor", "ptr", wParam, "uint", 0x00FFEDF5)
+    DllCall("gdi32\SetBkColor", "ptr", wParam, "uint", 0x001E1015)
+    return brush
+}
+
+; Apply the same dark palette to explicitly opted-in secondary windows.
+bh_ThemeSecondary(gui) {
+    global bh_themeControls
+    gui.BackColor := "15101E"
+    for hwnd, ctrl in gui {
+        bh_themeControls[hwnd] := gui.Hwnd
+        if (ctrl.Type = "CheckBox" || ctrl.Type = "Radio" || ctrl.Type = "GroupBox")
+            try DllCall("uxtheme\SetWindowTheme", "ptr", hwnd, "str", "", "str", "")
+    }
+    DllCall("RedrawWindow", "ptr", gui.Hwnd, "ptr", 0, "ptr", 0, "uint", 0x185)
 }
 
 bh_SelectTab(name, *) {
@@ -3762,6 +3803,7 @@ bh_OpenGather(*) {
     bh_GatherGui.Add("Button", "x26 y421 w145 h30", "Apply changes").OnEvent("Click", bh_ApplyGather)
     bh_GatherGui.Add("Button", "x185 y421 w195 h30", "Advanced Gather settings").OnEvent("Click", bh_OpenOriginalGather)
     bh_GatherGui.Add("Text", "x26 y463 w475 h35 cCBBBDC", "Changes are saved in the macro. Other Gather options remain in Advanced Gather settings.")
+    bh_ThemeSecondary(bh_GatherGui)
     bh_GatherGui.Show("w520 h510")
 }
 
@@ -10507,6 +10549,7 @@ nm_PresetGUI(*){
 	PresetGui.Add("CheckBox", "x255 yp w55 h16 vPresetKillTimers", "Timers")
 	PresetGui.Add("CheckBox", "x192 yp+18 w59 h16 +Checked vPresetPlanters", "Planters").OnEvent("Click", hideTimer)
 	PresetGui.Add("CheckBox", "x255 yp w55 h16 vPresetPlantersTimers", "Timers")
+	bh_ThemeSecondary(PresetGui)
 }
 
 nm_preset() {

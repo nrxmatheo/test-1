@@ -32,3 +32,7 @@ Cliquez sur **Gather** dans la barre violette pour ouvrir le nouvel éditeur. Ch
 ### Nouvelle disposition générale
 
 La fenêtre principale est agrandie, tous les onglets existants utilisent la même zone de contenu redimensionnée, et les boutons Start/Pause/Stop/Config sont placés en bas de la barre violette. Les contrôles d'origine et leurs fonctions sont conservés. Ce redimensionnement est expérimental : vérifiez notamment que les contrôles ne se chevauchent pas, que les champs et flèches restent utilisables, et que les onglets Extensions et Advanced s'affichent correctement. Les contrôles eux-mêmes et les fenêtres secondaires n'ont pas encore tous le style sombre de la maquette.
+
+### Palette sombre
+
+La zone principale, les libellés et contrôles pris en charge, ainsi que les fenêtres Config et Gather rapide utilisent une palette sombre violette. Les listes et boutons natifs Windows peuvent conserver leur style système. Les autres fenêtres secondaires ne sont pas encore toutes adaptées. Le rendu, l'ordre des éléments et l'accessibilité restent à vérifier sous Windows.
