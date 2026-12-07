@@ -3679,7 +3679,10 @@ bh_CreateSidebar() {
         ["Extensions", "Extensions"], ["Credits", "Credits"]]
     for index, entry in entries {
         label := MainGui.Add("Text", "x10 y" (57 + (index - 1) * 21) " w135 h20 Background30204D +0x200", "  " entry[1])
-        label.OnEvent("Click", bh_SelectTab.Bind(entry[2]))
+        if (entry[2] = "Gather")
+            label.OnEvent("Click", bh_OpenGather)
+        else
+            label.OnEvent("Click", bh_SelectTab.Bind(entry[2]))
     }
     config := MainGui.Add("Text", "x10 y270 w135 h23 Background6834A2 +0x200 Center", "CONFIGS")
     config.OnEvent("Click", bh_OpenConfigs)
@@ -3699,6 +3702,111 @@ bh_OpenConfigs(*) {
     global MainGui
     if MainGui["PresetGUI"].Enabled
         nm_PresetGUI()
+}
+
+; A separate Gather editor preserves the original controls as the source of
+; truth. The original Gather tab remains available for advanced settings.
+bh_OpenGather(*) {
+    global MainGui, fieldnamelist, patternlist, bh_GatherGui, bh_GatherSlot
+    if IsSet(bh_GatherGui) && IsObject(bh_GatherGui)
+        try bh_GatherGui.Destroy()
+    if !IsSet(bh_GatherSlot)
+        bh_GatherSlot := 1
+    slot := bh_GatherSlot
+    bh_GatherGui := Gui("+Owner" MainGui.Hwnd, "Blue Hive - Gather")
+    bh_GatherGui.BackColor := "181023"
+    bh_GatherGui.SetFont("s10 cF3EAFF", "Segoe UI")
+    bh_GatherGui.SetFont("s17 Bold", "Segoe UI")
+    bh_GatherGui.Add("Text", "x24 y18 w500 h34", "Gather")
+    bh_GatherGui.SetFont("s9 Norm cCBBBDC", "Segoe UI")
+    bh_GatherGui.Add("Text", "x26 y57 w500 h20", "Quick field settings  -  Apply changes before switching fields")
+    bh_GatherGui.SetFont("s10 cF3EAFF", "Segoe UI")
+    bh_GatherGui.Add("Text", "x26 y94 w100 h22", "Field slot")
+    slotCtrl := bh_GatherGui.Add("DropDownList", "x150 y90 w150 vSlot Choose" slot, ["Field 1", "Field 2", "Field 3"])
+    slotCtrl.OnEvent("Change", bh_ChangeGatherSlot)
+    bh_GatherGui.Add("Text", "x26 y135 w120 h22", "Field")
+    names := slot = 1 ? fieldnamelist.Clone() : ["None"]
+    if (slot != 1)
+        for name in fieldnamelist
+            names.Push(name)
+    field := bh_GatherGui.Add("DropDownList", "x150 y131 w220 vField", names)
+    try field.Text := MainGui["FieldName" slot].Text
+    bh_GatherGui.Add("Text", "x26 y174 w120 h22", "Pattern")
+    pattern := bh_GatherGui.Add("DropDownList", "x150 y170 w220 vPattern", patternlist)
+    try pattern.Text := MainGui["FieldPattern" slot].Text
+    bh_GatherGui.Add("Text", "x26 y213 w120 h22", "Length")
+    size := bh_GatherGui.Add("DropDownList", "x150 y209 w100 vSize", ["XS", "S", "M", "L", "XL"])
+    try size.Text := MainGui["FieldPatternSize" slot].Text
+    bh_GatherGui.Add("Text", "x270 y213 w68 h22", "Width")
+    bh_GatherGui.Add("Edit", "x340 y209 w65 h24 Number Limit1 vWidth", MainGui["FieldPatternReps" slot].Value)
+    bh_GatherGui.Add("Text", "x26 y252 w120 h22", "Minutes")
+    bh_GatherGui.Add("Edit", "x150 y248 w100 h24 Number Limit4 vMinutes", MainGui["FieldUntilMins" slot].Value)
+    for item in [["Drift", "Drift compensation", "FieldDriftCheck"],
+        ["Shift", "Gather with Shift-Lock", "FieldPatternShift"],
+        ["InvertFB", "Invert forward / back", "FieldPatternInvertFB"],
+        ["InvertLR", "Invert left / right", "FieldPatternInvertLR"]] {
+        y := 286 + (A_Index - 1) * 29
+        bh_GatherGui.Add("CheckBox", "x26 y" y " w280 h25 v" item[1] " Checked" MainGui[item[3] slot].Value, item[2])
+    }
+    bh_GatherGui.Add("Button", "x26 y421 w145 h30", "Apply changes").OnEvent("Click", bh_ApplyGather)
+    bh_GatherGui.Add("Button", "x185 y421 w195 h30", "Advanced Gather settings").OnEvent("Click", bh_OpenOriginalGather)
+    bh_GatherGui.Add("Text", "x26 y463 w475 h35 cCBBBDC", "Changes are saved in the macro. Other Gather options remain in Advanced Gather settings.")
+    bh_GatherGui.Show("w520 h510")
+}
+
+bh_ChangeGatherSlot(ctrl, *) {
+    global bh_GatherSlot
+    bh_GatherSlot := ctrl.Value
+    bh_OpenGather()
+}
+
+bh_OpenOriginalGather(*) {
+    global bh_GatherGui
+    bh_GatherGui.Destroy()
+    bh_SelectTab("Gather")
+}
+
+bh_ApplyGather(*) {
+    global MainGui, bh_GatherGui, bh_GatherSlot
+    slot := bh_GatherSlot
+    fieldCtrl := MainGui["FieldName" slot]
+    if !fieldCtrl.Enabled
+        return MsgBox("This field is locked. Stop the macro or enable the previous field first.", "Blue Hive", 0x1030)
+    selectedField := bh_GatherGui["Field"].Text
+    if (selectedField = "")
+        return MsgBox("Choose a field first.", "Blue Hive", 0x1030)
+    if (selectedField != "None") {
+        if (bh_GatherGui["Pattern"].Text = "" || bh_GatherGui["Size"].Value = 0)
+            return MsgBox("Choose a pattern and length.", "Blue Hive", 0x1030)
+        width := bh_GatherGui["Width"].Value
+        minutes := bh_GatherGui["Minutes"].Value
+        if !IsInteger(width) || width < 1 || width > 9 || !IsInteger(minutes) || minutes < 0 || minutes > 9999
+            return MsgBox("Width must be 1 to 9 and minutes must be 0 to 9999.", "Blue Hive", 0x1030)
+    }
+    ; Field selection may load field defaults; apply the displayed values after it.
+    fieldCtrl.Text := selectedField
+    if (slot = 1)
+        nm_FieldSelect1(fieldCtrl)
+    else if (slot = 2)
+        nm_FieldSelect2(fieldCtrl)
+    else
+        nm_FieldSelect3(fieldCtrl)
+    if (selectedField != "None") {
+        patternCtrl := MainGui["FieldPattern" slot]
+        patternCtrl.Text := bh_GatherGui["Pattern"].Text
+        nm_saveConfig(patternCtrl)
+        sizeCtrl := MainGui["FieldPatternSize" slot "UpDown"]
+        sizeCtrl.Value := bh_GatherGui["Size"].Value
+        nm_FieldPatternSize(sizeCtrl)
+        for pair in [["FieldPatternReps", "Width"], ["FieldUntilMins", "Minutes"],
+            ["FieldDriftCheck", "Drift"], ["FieldPatternShift", "Shift"],
+            ["FieldPatternInvertFB", "InvertFB"], ["FieldPatternInvertLR", "InvertLR"]] {
+            target := MainGui[pair[1] slot]
+            target.Value := bh_GatherGui[pair[2]].Value
+            nm_saveConfig(target)
+        }
+    }
+    bh_OpenGather()
 }
 
 ;buttons

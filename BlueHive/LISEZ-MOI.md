@@ -24,3 +24,7 @@ Le titre et le système de configs sont une première étape. L'interface n'a pa
 ## Interface à tester
 
 La fenêtre dispose maintenant d'une barre de navigation violette à gauche qui ouvre les onglets existants ; les boutons du macro et tous les réglages existants restent dans le panneau principal. C'est une adaptation fonctionnelle progressive, **pas encore une reproduction complète de la maquette** : les contrôles Windows du panneau principal et les fenêtres secondaires conservent leur apparence d'origine. Vérifiez notamment la navigation, les champs, les raccourcis F1/F2/F3, les Extensions, l'onglet Advanced et la sauvegarde/chargement des configs.
+
+### Éditeur Gather (nouvelle étape)
+
+Cliquez sur **Gather** dans la barre violette pour ouvrir le nouvel éditeur. Choisissez Field 1, 2 ou 3, modifiez les options et cliquez **Apply changes** avant de changer de champ. L'éditeur appelle les fonctions de sauvegarde du macro existant. **Advanced Gather settings** ouvre l'onglet d'origine pour les autres options. Les modifications sont bloquées lorsque le champ d'origine est verrouillé. Cette fenêtre et les autres pages restent à valider sous Windows ; la refonte de l'ensemble de l'interface n'est pas terminée.
