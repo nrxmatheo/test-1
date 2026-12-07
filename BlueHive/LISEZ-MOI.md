@@ -44,3 +44,7 @@ La palette sombre est aussi appliquée aux fenêtres natives de réglages suppl�
 ### Palette des outils et fond
 
 La fenêtre principale comprend un fond discret en nid d’abeille. Auto-Jelly et l’éditeur Discord utilisent désormais des accents violets ; StatMonitor utilise un thème violet par défaut dans cette archive. Si vous copiez les fichiers individuellement, copiez aussi `Assets/bluehive/panel.bmp` ; le fichier `settings/statmonitor_theme.ini` est facultatif et remplace votre thème StatMonitor existant : sauvegardez-le avant de le copier. Les outils, boutons et fenêtres ne sont pas tous reconstruits comme sur la maquette ; l’ensemble demeure à valider sous Windows.
+
+### Boutons violets
+
+Les boutons texte classiques des fenêtres adaptées sont dessinés en violet, tout en conservant les contrôles et événements d'origine. Les cases, boutons image et listes restent des contrôles Windows. Le dessin des boutons est expérimental et n'a pas été validé sous Windows.
