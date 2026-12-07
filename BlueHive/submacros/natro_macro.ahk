@@ -3675,6 +3675,8 @@ bh_CreateSidebar() {
     global MainGui, TabCtrl, bh_shiftedControls, bh_themeControls, bh_buttonOwners
     TabCtrl.UseTab()
     MainGui.BackColor := "15101E"
+    darkTitle := Buffer(4, 0), NumPut("int", 1, darkTitle)
+    try DllCall("dwmapi\DwmSetWindowAttribute", "ptr", MainGui.Hwnd, "uint", 20, "ptr", darkTitle.Ptr, "uint", 4)
     bh_themeControls := Map()
     bh_buttonOwners := Map()
     OnMessage(0x2B, bh_DrawButton) ; WM_DRAWITEM for standard push buttons

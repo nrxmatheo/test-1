@@ -6,7 +6,7 @@ Ce dossier contient uniquement le fichier modifié, pas une installation complè
 
 1. Décompressez l'archive `natro patch 07 12 2026.zip` dans un dossier.
 2. Fermez complètement le macro et sauvegardez votre dossier et vos réglages.
-3. Copiez `submacros/natro_macro.ahk` et les fichiers du dossier `Extensions` de ce dossier BlueHive par-dessus ceux du dossier décompressé. L’archive `BlueHive-a-tester.zip` contient déjà ces fichiers et peut être décompressée directement.
+3. Copiez les dossiers `submacros`, `Extensions`, `lib` et `Assets` de ce dossier BlueHive dans le dossier décompressé, en remplaçant les fichiers correspondants. L’archive `BlueHive-a-tester.zip` contient déjà ces fichiers et peut être décompressée directement.
 4. Lancez `START.bat`.
 
 ## Configurations
@@ -48,3 +48,7 @@ La fenêtre principale comprend un fond discret en nid d’abeille. Auto-Jelly e
 ### Boutons violets
 
 Les boutons texte classiques des fenêtres adaptées sont dessinés en violet, tout en conservant les contrôles et événements d'origine. Les cases, boutons image et listes restent des contrôles Windows. Le dessin des boutons est expérimental et n'a pas été validé sous Windows.
+
+### Outils autonomes
+
+L’éditeur de thème StatMonitor et les fenêtres Planter Timers utilisent désormais également la palette violette. Ces outils tournent dans des processus séparés et utilisent `lib/BlueHiveStandaloneTheme.ahk`. Le résultat doit encore être vérifié sous Windows, notamment les contrôles des onglets et les couleurs de lisibilité.

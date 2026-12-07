@@ -10,7 +10,7 @@ PREFIX = "natro patch 07 12 2026/"
 
 class BundleTests(unittest.TestCase):
     def test_archive_contains_exact_modified_files(self):
-        paths = [ROOT / "submacros/natro_macro.ahk", *sorted((ROOT / "Extensions").glob("*.ahk")), ROOT / "settings/statmonitor_theme.ini", ROOT / "Assets/bluehive/panel.bmp"]
+        paths = [*sorted((ROOT / "submacros").glob("*.ahk")), *sorted((ROOT / "Extensions").glob("*.ahk")), *sorted((ROOT / "lib").glob("*.ahk")), ROOT / "settings/statmonitor_theme.ini", ROOT / "Assets/bluehive/panel.bmp"]
         with zipfile.ZipFile(ROOT / "BlueHive-a-tester.zip") as archive:
             self.assertIsNone(archive.testzip())
             for path in paths:
