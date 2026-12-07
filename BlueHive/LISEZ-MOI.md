@@ -40,3 +40,7 @@ La zone principale, les libellés et contrôles pris en charge, ainsi que les fe
 ### Fenêtres supplémentaires
 
 La palette sombre est aussi appliquée aux fenêtres natives de réglages supplémentaires et aux fenêtres des extensions Field Following, Reconnect Sync et Mondo Hop. Les outils utilisant leur propre dessin (notamment Auto-Jelly, Discord et StatMonitor), ainsi que certains boutons et listes Windows, conservent leur rendu existant. La refonte complète fidèle à la maquette n’est pas encore achevée ; cette version reste non validée sous Windows.
+
+### Palette des outils et fond
+
+La fenêtre principale comprend un fond discret en nid d’abeille. Auto-Jelly et l’éditeur Discord utilisent désormais des accents violets ; StatMonitor utilise un thème violet par défaut dans cette archive. Si vous copiez les fichiers individuellement, copiez aussi `Assets/bluehive/panel.bmp` ; le fichier `settings/statmonitor_theme.ini` est facultatif et remplace votre thème StatMonitor existant : sauvegardez-le avant de le copier. Les outils, boutons et fenêtres ne sont pas tous reconstruits comme sur la maquette ; l’ensemble demeure à valider sous Windows.

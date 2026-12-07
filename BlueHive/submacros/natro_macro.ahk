@@ -3707,7 +3707,11 @@ bh_CreateSidebar() {
     MainGui.Add("Text", "x192 y8 w550 h27 Background15101E vBHPageTitle", "Gather")
     ; Put a dark panel above the native tab background but below the original
     ; controls. The original tab still controls which page is visible.
-    panel := MainGui.Add("Text", "x190 y40 w625 h363 Background15101E")
+    panelPath := A_ScriptDir "\..\Assets\bluehive\panel.bmp"
+    if FileExist(panelPath)
+        panel := MainGui.Add("Picture", "x190 y40 w625 h363", panelPath)
+    else
+        panel := MainGui.Add("Text", "x190 y40 w625 h363 Background15101E")
     DllCall("SetWindowPos", "ptr", panel.Hwnd, "ptr", 1, "int", 0, "int", 0, "int", 0, "int", 0, "uint", 0x13)
     DllCall("SetWindowPos", "ptr", TabCtrl.Hwnd, "ptr", 1, "int", 0, "int", 0, "int", 0, "int", 0, "uint", 0x13)
     ; Record the sidebar so that a later Advanced tab creation only moves new
@@ -7573,13 +7577,13 @@ nm_WebhookGUI(*){
 		Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_CreateLineBrushFromRect(0, 0, w, h, 0x00000000, 0x78000000), 14, 6, w-16, h-16, 12), Gdip_DeleteBrush(pBrush)
 
 		; title bar and control
-		pBrush := Gdip_BrushCreateSolid(0xff5865f2), Gdip_FillRoundedRectanglePath(G, pBrush, 8, 0, w-16, 30, 12), Gdip_FillRectangle(G, pBrush, 8, 13, w-16, 20), Gdip_DeleteBrush(pBrush)
+		pBrush := Gdip_BrushCreateSolid(0xff9D62E8), Gdip_FillRoundedRectanglePath(G, pBrush, 8, 0, w-16, 30, 12), Gdip_FillRectangle(G, pBrush, 8, 13, w-16, 20), Gdip_DeleteBrush(pBrush)
 		Gdip_DrawImage(G, bitmaps["logo_mode" discordMode], 18, 5)
 		Gdip_DrawImage(G, bitmaps["text_mode" discordMode], w//2 - Gdip_GetImageWidth(bitmaps["text_mode" discordMode])//2, 9)
 		Gdip_DrawImage(G, bitmaps["close"], w-42, 4)
 
 		; main background
-		pBrush := Gdip_BrushCreateSolid(0xff131416)
+		pBrush := Gdip_BrushCreateSolid(0xff15101E)
 		Gdip_FillRectangle(G, pBrush, 8, 32, w-16, h-80), Gdip_FillRoundedRectanglePath(G, pBrush, 8, h-100, w-16, 84, 12)
 		Gdip_DeleteBrush(pBrush)
 
@@ -7589,8 +7593,8 @@ nm_WebhookGUI(*){
 		Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(discordCheck ? 0xff4bb543 : 0xffff3333), x, 42, 40, 24, 12), Gdip_DeleteBrush(pBrush)
 		Gdip_FillEllipse(G, pBrush := Gdip_BrushCreateSolid(0xffffffff), x + (discordCheck ? 19 : 3), 45, 18, 18), Gdip_DeleteBrush(pBrush)
 		DiscordGui["DiscordCheck"].Move(x, 42, 40, 24), DiscordGui["DiscordCheck"].Visible := 1
-		Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff323942), 20, 72, w-40, 50, 20), Gdip_DeleteBrush(pBrush)
-		pBrush := Gdip_BrushCreateSolid(0xff222932)
+		Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff352548), 20, 72, w-40, 50, 20), Gdip_DeleteBrush(pBrush)
+		pBrush := Gdip_BrushCreateSolid(0xff241A31)
 		Gdip_FillRoundedRectanglePath(G, pBrush, 20, 72, w-136, 50, 20), Gdip_FillRectangle(G, pBrush, w-148, 72, 32, 50)
 		Gdip_DeleteBrush(pBrush)
 		Gdip_DrawOrientedString(G, str := (discordMode = 0) ? webhook : bottoken, "Calibri", (StrLen(str) < 56) ? 19 : (StrLen(str) < 84) ? 17 : 13, 1, 32,
@@ -7610,8 +7614,8 @@ nm_WebhookGUI(*){
 				Gdip_DrawRoundedRectanglePath(G, pPen := Gdip_CreatePen(0xff808080, 4), 25, 131, 18, 18, 4), Gdip_DeletePen(pPen)
 			DiscordGui["MainChannelCheck"].Move(25, 131, 18, 18), DiscordGui["MainChannelCheck"].Visible := discordCheck
 			Gdip_DrawImage(G, bitmaps["text_mainchannelid"], 52, 134)
-			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff323942), 22, 158, w//2-36, 40, 15), Gdip_DeleteBrush(pBrush)
-			pBrush := Gdip_BrushCreateSolid(0xff222932)
+			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff352548), 22, 158, w//2-36, 40, 15), Gdip_DeleteBrush(pBrush)
+			pBrush := Gdip_BrushCreateSolid(0xff241A31)
 			Gdip_FillRoundedRectanglePath(G, pBrush, 22, 158, w//2-76, 40, 15), Gdip_FillRectangle(G, pBrush, w//2-86, 158, 32, 40)
 			Gdip_DeleteBrush(pBrush)
 			Gdip_DrawOrientedString(G, MainChannelID, "Calibri", 16, 1, 22, 168, w//2-74, 40, 0, pBrush := Gdip_BrushCreateSolid(0xffffffff), 0, 1), Gdip_DeleteBrush(pBrush)
@@ -7624,8 +7628,8 @@ nm_WebhookGUI(*){
 				Gdip_DrawRoundedRectanglePath(G, pPen := Gdip_CreatePen(0xff808080, 4), w//2+17, 131, 18, 18, 4), Gdip_DeletePen(pPen)
 			DiscordGui["ReportChannelCheck"].Move(w//2+17, 131, 18, 18), DiscordGui["ReportChannelCheck"].Visible := discordCheck
 			Gdip_DrawImage(G, bitmaps["text_reportchannelid"], w//2+44, 134)
-			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff323942), w//2+14, 158, w//2-36, 40, 15), Gdip_DeleteBrush(pBrush)
-			pBrush := Gdip_BrushCreateSolid(0xff222932)
+			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff352548), w//2+14, 158, w//2-36, 40, 15), Gdip_DeleteBrush(pBrush)
+			pBrush := Gdip_BrushCreateSolid(0xff241A31)
 			Gdip_FillRoundedRectanglePath(G, pBrush, w//2+14, 158, w//2-76, 40, 15), Gdip_FillRectangle(G, pBrush, w-94, 158, 32, 40)
 			Gdip_DeleteBrush(pBrush)
 			Gdip_DrawOrientedString(G, ReportChannelID, "Calibri", 16, 1, w//2+14, 168, w//2-74, 40, 0, pBrush := Gdip_BrushCreateSolid(0xffffffff), 0, 1), Gdip_DeleteBrush(pBrush)
@@ -7663,8 +7667,8 @@ nm_WebhookGUI(*){
 		if (discordMode == 1) {
 			; User ID (Commands)
 			Gdip_DrawImage(G, bitmaps["text_userid2"], w//2+16, h-360)
-			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff323942), w//2+14, h-333, w//2-36, 40, 15), Gdip_DeleteBrush(pBrush)
-			pBrush := Gdip_BrushCreateSolid(0xff222932)
+			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff352548), w//2+14, h-333, w//2-36, 40, 15), Gdip_DeleteBrush(pBrush)
+			pBrush := Gdip_BrushCreateSolid(0xff241A31)
 			Gdip_FillRoundedRectanglePath(G, pBrush, w//2+14, h-333, w//2-76, 40, 15), Gdip_FillRectangle(G, pBrush, w-94, h-333, 32, 40)
 			Gdip_DrawOrientedString(G, discordUIDCommands, "Calibri", 16, 1, w//2+14, h-323, w//2-74, 40, 0, pBrush := Gdip_BrushCreateSolid(0xffffffff), 0, 1), Gdip_DeleteBrush(pBrush)
 			Gdip_DrawImage(G, bitmaps["paste"], w-58, h-333, 32, 40)
@@ -7677,8 +7681,8 @@ nm_WebhookGUI(*){
 		Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(criticalCheck ? 0xff4bb543 : 0xffff3333), x, h-286, 40, 24, 12), Gdip_DeleteBrush(pBrush)
 		Gdip_FillEllipse(G, pBrush := Gdip_BrushCreateSolid(0xffffffff), x + (criticalCheck ? 19 : 3), h-283, 18, 18), Gdip_DeleteBrush(pBrush)
 		DiscordGui["CriticalCheck"].Move(x, h-286, 40, 24), DiscordGui["CriticalCheck"].Visible := discordCheck
-		Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff323942), w//2+14, h-256, w//2-36, 40, 15), Gdip_DeleteBrush(pBrush)
-		pBrush := Gdip_BrushCreateSolid(0xff222932)
+		Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff352548), w//2+14, h-256, w//2-36, 40, 15), Gdip_DeleteBrush(pBrush)
+		pBrush := Gdip_BrushCreateSolid(0xff241A31)
 		Gdip_FillRoundedRectanglePath(G, pBrush, w//2+14, h-256, w//2-76, 40, 15), Gdip_FillRectangle(G, pBrush, w-94, h-256, 32, 40)
 		Gdip_DeleteBrush(pBrush)
 		Gdip_DrawOrientedString(G, discordUID, "Calibri", 16, 1, w//2+14, h-246, w//2-74, 40, 0, pBrush := Gdip_BrushCreateSolid(0xffffffff), 0, 1), Gdip_DeleteBrush(pBrush)
@@ -7696,13 +7700,13 @@ nm_WebhookGUI(*){
 
 		; grey out disabled options
 		if (discordCheck = 0)
-			Gdip_FillRectangle(G, pBrush := Gdip_BrushCreateSolid(0x80131416), 16, 70, w-32, h-90), Gdip_DeleteBrush(pBrush)
+			Gdip_FillRectangle(G, pBrush := Gdip_BrushCreateSolid(0x8015101E), 16, 70, w-32, h-90), Gdip_DeleteBrush(pBrush)
 		else
 		{
 			if (ssCheck = 0)
-				Gdip_FillRectangle(G, pBrush := Gdip_BrushCreateSolid(0x80131416), 16, h-260-discordMode*77, w//2-24, 235), Gdip_DeleteBrush(pBrush)
+				Gdip_FillRectangle(G, pBrush := Gdip_BrushCreateSolid(0x8015101E), 16, h-260-discordMode*77, w//2-24, 235), Gdip_DeleteBrush(pBrush)
 			if (criticalCheck = 0)
-				Gdip_FillRectangle(G, pBrush := Gdip_BrushCreateSolid(0x80131416), w//2+8, h-260, w//2-24, 235), Gdip_DeleteBrush(pBrush)
+				Gdip_FillRectangle(G, pBrush := Gdip_BrushCreateSolid(0x8015101E), w//2+8, h-260, w//2-24, 235), Gdip_DeleteBrush(pBrush)
 		}
 
 		UpdateLayeredWindow(hMain, hdc, , , w, h)
@@ -7754,18 +7758,18 @@ nm_WebhookGUI(*){
 			k := name
 			ControlGetPos &ctrl_x, &ctrl_y, &ctrl_w, &ctrl_h, hCtrl
 			%k% := !%k%
-			Gdip_FillRectangle(G, pBrush := Gdip_BrushCreateSolid(0xff131416), ctrl_x-3, ctrl_y-3, ctrl_w+6, ctrl_h+6), Gdip_DeleteBrush(pBrush)
+			Gdip_FillRectangle(G, pBrush := Gdip_BrushCreateSolid(0xff15101E), ctrl_x-3, ctrl_y-3, ctrl_w+6, ctrl_h+6), Gdip_DeleteBrush(pBrush)
 			if (%k% = 1)
 				Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff4bb543), ctrl_x-1, ctrl_y-1, 20, 20, 4), Gdip_DeleteBrush(pBrush), Gdip_DrawImage(G, bitmaps["check"], ctrl_x, ctrl_y)
 			else
 				Gdip_DrawRoundedRectanglePath(G, pPen := Gdip_CreatePen(0xff808080, 4), ctrl_x, ctrl_y, 18, 18, 4), Gdip_DeletePen(pPen)
-			Gdip_FillRectangle(G, pBrush := Gdip_BrushCreateSolid(0x40131416), ctrl_x-2, ctrl_y-2, ctrl_w+4, ctrl_h+4), Gdip_DeleteBrush(pBrush)
+			Gdip_FillRectangle(G, pBrush := Gdip_BrushCreateSolid(0x4015101E), ctrl_x-2, ctrl_y-2, ctrl_w+4, ctrl_h+4), Gdip_DeleteBrush(pBrush)
 			UpdateLayeredWindow(hMain, hdc)
 			UpdateInt(k)
 
 			case "CopyDiscord":
 			ControlGetPos , &ctrl_y, , &ctrl_h, hCtrl
-			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff222932), 21, ctrl_y+1, w-138, ctrl_h-2, 20), Gdip_FillRectangle(G, pBrush, w-148, ctrl_y+1, 28, ctrl_h-2), Gdip_DeleteBrush(pBrush)
+			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff241A31), 21, ctrl_y+1, w-138, ctrl_h-2, 20), Gdip_FillRectangle(G, pBrush, w-148, ctrl_y+1, 28, ctrl_h-2), Gdip_DeleteBrush(pBrush)
 			Gdip_DrawOrientedString(G, "Copied to Clipboard!", "Calibri", 22, 1, 32, ctrl_y+11, w-160, ctrl_h-11, 0, pBrush := Gdip_BrushCreateSolid(0xff00a000), 0, 1), Gdip_DeleteBrush(pBrush)
 			UpdateLayeredWindow(hMain, hdc)
 			A_Clipboard := (discordMode = 0) ? webhook : bottoken
@@ -7773,7 +7777,7 @@ nm_WebhookGUI(*){
 
 			case "PasteDiscord":
 			ControlGetPos , &ctrl_y, , &ctrl_h, hCtrl
-			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff222932), 21, ctrl_y+1, w-138, ctrl_h-2, 20), Gdip_FillRectangle(G, pBrush, w-148, ctrl_y+1, 28, ctrl_h-2), Gdip_DeleteBrush(pBrush)
+			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff241A31), 21, ctrl_y+1, w-138, ctrl_h-2, 20), Gdip_FillRectangle(G, pBrush, w-148, ctrl_y+1, 28, ctrl_h-2), Gdip_DeleteBrush(pBrush)
 			Gdip_DrawOrientedString(G, (s := (((discordMode = 0) && RegExMatch(A_Clipboard, "i)https:\/\/(canary\.|ptb\.)?(discord|discordapp)\.com\/api\/webhooks\/([\d]+)\/([a-z0-9_-]+)", &str) && (str := str[0])) || ((discordMode = 1) && RegExMatch(A_Clipboard, "i)^[\w-.]{50,83}$", &str) && (str := str[0])))) ? (((discordMode = 0) ? webhook : bottoken) := str) : ("No valid " ((discordMode = 0) ? "Webhook URL" : "Bot Token") " found``nin Clipboard!"), "Calibri", (s = 0) ? 20 : ((StrLen(str) < 56) ? 19 : (StrLen(str) < 84) ? 17 : 13), 1, 32, ctrl_y + 3 * ((StrLen(str) >= 56) && (StrLen(str) < 84)), w-160, ctrl_h - 6 * ((StrLen(str) >= 56) && (StrLen(str) < 84)), 0, pBrush := Gdip_BrushCreateSolid((s = 0) ? 0xffff3030 : 0xffffa500), 0, 1), Gdip_DeleteBrush(pBrush)
 			UpdateLayeredWindow(hMain, hdc)
 			SetTimer nm_WebhookGUI, -1000, 1
@@ -7781,7 +7785,7 @@ nm_WebhookGUI(*){
 
 			case "PasteMainID":
 			ControlGetPos , &ctrl_y, , &ctrl_h, hCtrl
-			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff222932), 23, ctrl_y+1, w//2-78, ctrl_h-2, 15), Gdip_FillRectangle(G, pBrush, w//2-86, ctrl_y+1, 28, ctrl_h-2), Gdip_DeleteBrush(pBrush)
+			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff241A31), 23, ctrl_y+1, w//2-78, ctrl_h-2, 15), Gdip_FillRectangle(G, pBrush, w//2-86, ctrl_y+1, 28, ctrl_h-2), Gdip_DeleteBrush(pBrush)
 			Gdip_DrawOrientedString(G, ((s := RegExMatch(A_Clipboard, "i)^\d{17,20}$", &str)) && (str := str[0])) ? (MainChannelID := str) : "Invalid Channel ID!", "Calibri", 16, 1, 22, ctrl_y+10, w//2-74, ctrl_h, 0, pBrush := Gdip_BrushCreateSolid((s = 0) ? 0xffff3030 : 0xffffa500), 0, 1), Gdip_DeleteBrush(pBrush)
 			UpdateLayeredWindow(hMain, hdc)
 			SetTimer nm_WebhookGUI, -1000, 1
@@ -7789,7 +7793,7 @@ nm_WebhookGUI(*){
 
 			case "PasteReportID":
 			ControlGetPos , &ctrl_y, , &ctrl_h, hCtrl
-			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff222932), w//2+15, ctrl_y+1, w//2-78, ctrl_h-2, 15), Gdip_FillRectangle(G, pBrush, w-94, ctrl_y+1, 28, ctrl_h-2), Gdip_DeleteBrush(pBrush)
+			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff241A31), w//2+15, ctrl_y+1, w//2-78, ctrl_h-2, 15), Gdip_FillRectangle(G, pBrush, w-94, ctrl_y+1, 28, ctrl_h-2), Gdip_DeleteBrush(pBrush)
 			Gdip_DrawOrientedString(G, ((s := RegExMatch(A_Clipboard, "i)^\d{17,20}$", &str)) && (str := str[0])) ? (ReportChannelID := str) : "Invalid Channel ID!", "Calibri", 16, 1, w//2+14, ctrl_y+10, w//2-74, ctrl_h, 0, pBrush := Gdip_BrushCreateSolid((s = 0) ? 0xffff3030 : 0xffffa500), 0, 1), Gdip_DeleteBrush(pBrush)
 			UpdateLayeredWindow(hMain, hdc)
 			SetTimer nm_WebhookGUI, -1000, 1
@@ -7797,7 +7801,7 @@ nm_WebhookGUI(*){
 
 			case "PasteUserID":
 			ControlGetPos , &ctrl_y, , &ctrl_h, hCtrl
-			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff222932), w//2+15, ctrl_y+1, w//2-78, ctrl_h-2, 15), Gdip_FillRectangle(G, pBrush, w-94, ctrl_y+1, 28, ctrl_h-2), Gdip_DeleteBrush(pBrush)
+			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff241A31), w//2+15, ctrl_y+1, w//2-78, ctrl_h-2, 15), Gdip_FillRectangle(G, pBrush, w-94, ctrl_y+1, 28, ctrl_h-2), Gdip_DeleteBrush(pBrush)
 			Gdip_DrawOrientedString(G, ((s := RegExMatch(A_Clipboard, "i)^&?\d{17,20}$", &str)) && (str := str[0])) ? (discordUID := str) : "Invalid User ID!", "Calibri", 16, 1, w//2+14, ctrl_y+10, w//2-74, ctrl_h, 0, pBrush := Gdip_BrushCreateSolid((s = 0) ? 0xffff3030 : 0xffffa500), 0, 1), Gdip_DeleteBrush(pBrush)
 			UpdateLayeredWindow(hMain, hdc)
 			SetTimer nm_WebhookGUI, -1000, 1
@@ -7805,7 +7809,7 @@ nm_WebhookGUI(*){
       
 			case "PasteUserID2":
 			ControlGetPos , &ctrl_y, , &ctrl_h, hCtrl
-			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff222932), w//2+15, ctrl_y+1, w//2-78, ctrl_h-2, 15), Gdip_FillRectangle(G, pBrush, w-94, ctrl_y+1, 28, ctrl_h-2), Gdip_DeleteBrush(pBrush)
+			Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff241A31), w//2+15, ctrl_y+1, w//2-78, ctrl_h-2, 15), Gdip_FillRectangle(G, pBrush, w-94, ctrl_y+1, 28, ctrl_h-2), Gdip_DeleteBrush(pBrush)
 			Gdip_DrawOrientedString(G, ((s := RegExMatch(A_Clipboard, "i)^&?\d{17,20}$", &str)) && (str := str[0])) ? (discordUIDCommands := str) : "Invalid User ID!", "Calibri", 16, 1, w//2+14, ctrl_y+10, w//2-74, ctrl_h, 0, pBrush := Gdip_BrushCreateSolid((s = 0) ? 0xffff3030 : 0xffffa500), 0, 1), Gdip_DeleteBrush(pBrush)
 			UpdateLayeredWindow(hMain, hdc)
 			SetTimer nm_WebhookGUI, -1000, 1
@@ -7839,7 +7843,7 @@ nm_WebhookGUI(*){
 			hover_ctrl := hCtrl
 			k := name
 			ControlGetPos &hover_x, &hover_y, &hover_w, &hover_h, hCtrl
-			Gdip_FillRectangle(G, pBrush := Gdip_BrushCreateSolid(0x40131416), hover_x-2, hover_y-2, hover_w+4, hover_h+4), Gdip_DeleteBrush(pBrush)
+			Gdip_FillRectangle(G, pBrush := Gdip_BrushCreateSolid(0x4015101E), hover_x-2, hover_y-2, hover_w+4, hover_h+4), Gdip_DeleteBrush(pBrush)
 
 			ReplaceSystemCursors("IDC_HAND")
 			UpdateLayeredWindow(hMain, hdc)
@@ -7850,7 +7854,7 @@ nm_WebhookGUI(*){
 				MouseGetPos , , , &hCtrl, 2
 			}
 
-			Gdip_FillRectangle(G, pBrush := Gdip_BrushCreateSolid(0xff131416), hover_x-3, hover_y-3, hover_w+6, hover_h+6), Gdip_DeleteBrush(pBrush)
+			Gdip_FillRectangle(G, pBrush := Gdip_BrushCreateSolid(0xff15101E), hover_x-3, hover_y-3, hover_w+6, hover_h+6), Gdip_DeleteBrush(pBrush)
 			if (%k% = 1)
 				Gdip_FillRoundedRectanglePath(G, pBrush := Gdip_BrushCreateSolid(0xff4bb543), hover_x-1, hover_y-1, 20, 20, 4), Gdip_DeleteBrush(pBrush), Gdip_DrawImage(G, bitmaps["check"], hover_x, hover_y)
 			else
@@ -11444,27 +11448,27 @@ blc_mutations(*) {
 		global
 		isSelectAll := IsSelectAllEnabled()
 		Gdip_GraphicsClear(G)
-		Gdip_FillRoundedRectanglePath(G, brush := Gdip_BrushCreateSolid(0xFF131416), 2, 2, w-4, h-4, 20), Gdip_DeleteBrush(brush)
+		Gdip_FillRoundedRectanglePath(G, brush := Gdip_BrushCreateSolid(0xFF15101E), 2, 2, w-4, h-4, 20), Gdip_DeleteBrush(brush)
 		region := Gdip_GetClipRegion(G)
 		Gdip_SetClipRect(G, 2, 21, w-2, 30, 4)
-		Gdip_FillRoundedRectanglePath(G, brush := Gdip_BrushCreateSolid("0xFFFEC6DF"), 2, 2, w-4, 40, 20)
+		Gdip_FillRoundedRectanglePath(G, brush := Gdip_BrushCreateSolid("0xFFC9A6FF"), 2, 2, w-4, 40, 20)
 		Gdip_SetClipRegion(G, region)
 		Gdip_FillRectangle(G, brush, 2, 20, w-4, 14)
 		Gdip_DeleteBrush(brush), Gdip_DeleteRegion(region)
-		Gdip_TextToGraphics(G, "Auto-Jelly", "s20 x20 y5 w460 Near vCenter c" (brush := Gdip_BrushCreateSolid("0xFF131416")), "Comic Sans MS", 460, 30), Gdip_DeleteBrush(brush)
+		Gdip_TextToGraphics(G, "Auto-Jelly", "s20 x20 y5 w460 Near vCenter c" (brush := Gdip_BrushCreateSolid("0xFF15101E")), "Segoe UI", 460, 30), Gdip_DeleteBrush(brush)
 		Gdip_DrawImage(G, bitmaps["close"], w-42, 5, 30, 30)
-		Gdip_TextToGraphics(G, "Select Bees", "s12 x16 y236 c" (brush := Gdip_BrushCreateSolid("0xFFFEC6DF")), "Comic Sans MS", 140, 16), Gdip_DeleteBrush(brush)
+		Gdip_TextToGraphics(G, "Select Bees", "s12 x16 y236 c" (brush := Gdip_BrushCreateSolid("0xFFC9A6FF")), "Segoe UI", 140, 16), Gdip_DeleteBrush(brush)
 		beeSelectionCount := CountSelectedBees()
 		summaryText := GetBeeSelectionSummary(beeSelectionCount)
 		summaryColor := beeSelectionCount ? "0xFF8ED18A" : "0xFFB7B9BD"
-		Gdip_TextToGraphics(G, summaryText, "s11 x112 y236 c" (brush := Gdip_BrushCreateSolid(summaryColor)), "Comic Sans MS", 220, 16), Gdip_DeleteBrush(brush)
+		Gdip_TextToGraphics(G, summaryText, "s11 x112 y236 c" (brush := Gdip_BrushCreateSolid(summaryColor)), "Segoe UI", 220, 16), Gdip_DeleteBrush(brush)
 		neonStatusText := HasSavedNeonBeeTarget() ? "Slot: Set" : "Slot: Not Set"
 		neonStatusColor := HasSavedNeonBeeTarget() ? "0xFF8ED18A" : "0xFFFFA0A0"
 		Gdip_FillRoundedRectanglePath(G, brush := Gdip_BrushCreateSolid("0xFF1A1C22"), neonPanelX, neonPanelY, neonPanelW, neonPanelH, 14), Gdip_DeleteBrush(brush)
-		Gdip_DrawRoundedRectanglePath(G, pen := Gdip_CreatePen("0x40FEC6DF", 2), neonPanelX, neonPanelY, neonPanelW, neonPanelH, 14), Gdip_DeletePen(pen)
-		Gdip_TextToGraphics(G, "Neon Setup", "s13 x" neonPanelX+14 " y" neonPanelY+12 " c" (brush := Gdip_BrushCreateSolid("0xFFFEC6DF")), "Comic Sans MS", 140, 18), Gdip_DeleteBrush(brush)
-		Gdip_TextToGraphics(G, neonStatusText, "s11 x" neonPanelX+14 " y" neonPanelY+46 " c" (brush := Gdip_BrushCreateSolid(neonStatusColor)), "Comic Sans MS", neonPanelW-28, 16), Gdip_DeleteBrush(brush)
-		Gdip_TextToGraphics(G, "Feeds 1 Neonberry and refreshes on the timer.", "s9 x" neonPanelX+14 " y" neonPanelY+68 " c" (brush := Gdip_BrushCreateSolid("0xFFB7B9BD")), "Comic Sans MS", neonPanelW-28, 34), Gdip_DeleteBrush(brush)
+		Gdip_DrawRoundedRectanglePath(G, pen := Gdip_CreatePen("0x40C9A6FF", 2), neonPanelX, neonPanelY, neonPanelW, neonPanelH, 14), Gdip_DeletePen(pen)
+		Gdip_TextToGraphics(G, "Neon Setup", "s13 x" neonPanelX+14 " y" neonPanelY+12 " c" (brush := Gdip_BrushCreateSolid("0xFFC9A6FF")), "Segoe UI", 140, 18), Gdip_DeleteBrush(brush)
+		Gdip_TextToGraphics(G, neonStatusText, "s11 x" neonPanelX+14 " y" neonPanelY+46 " c" (brush := Gdip_BrushCreateSolid(neonStatusColor)), "Segoe UI", neonPanelW-28, 16), Gdip_DeleteBrush(brush)
+		Gdip_TextToGraphics(G, "Feeds 1 Neonberry and refreshes on the timer.", "s9 x" neonPanelX+14 " y" neonPanelY+68 " c" (brush := Gdip_BrushCreateSolid("0xFFB7B9BD")), "Segoe UI", neonPanelW-28, 34), Gdip_DeleteBrush(brush)
 		for _, beeName in beeArr {
 			row := (A_Index-1)//beeCols
 			x := beeStartX + Mod(A_Index-1, beeCols) * beeStepX
@@ -11477,17 +11481,17 @@ blc_mutations(*) {
 			btnX := x + beeMutationBtnOffsetX
 			btnY := y + beeMutationBtnOffsetY
 			btnFill := !mutations ? "0xFF2A2D34"
-				: hovercontrol = (beeName . "MutBtn") ? "0x40FEC6DF"
+				: hovercontrol = (beeName . "MutBtn") ? "0x40C9A6FF"
 				: HasBeeMutationOverride(beeName) ? "0xFF8ED18A"
 				: "0xFF262832"
 			Gdip_FillRoundedRectanglePath(G, brush := Gdip_BrushCreateSolid(btnFill), btnX, btnY, beeMutationBtnW, beeMutationBtnH, 3), Gdip_DeleteBrush(brush)
-			Gdip_DrawRoundedRectanglePath(G, pen:=Gdip_CreatePen("0xFFFEC6DF", 1), btnX, btnY, beeMutationBtnW, beeMutationBtnH, 3), Gdip_DeletePen(pen)
-			Gdip_TextToGraphics(G, "M", "s8 x" btnX " y" btnY-1 " Center vCenter c" (brush := Gdip_BrushCreateSolid("0xFFFEC6DF")), "Comic Sans MS", beeMutationBtnW, beeMutationBtnH+2), Gdip_DeleteBrush(brush)
+			Gdip_DrawRoundedRectanglePath(G, pen:=Gdip_CreatePen("0xFFC9A6FF", 1), btnX, btnY, beeMutationBtnW, beeMutationBtnH, 3), Gdip_DeletePen(pen)
+			Gdip_TextToGraphics(G, "M", "s8 x" btnX " y" btnY-1 " Center vCenter c" (brush := Gdip_BrushCreateSolid("0xFFC9A6FF")), "Segoe UI", beeMutationBtnW, beeMutationBtnH+2), Gdip_DeleteBrush(brush)
 		}
 		;===Switches===
 		Gdip_FillRoundedRectanglePath(G, brush := Gdip_BrushCreateSolid("0xFF" . 13*2 . 14*2 . 16*2), selectAllSwitchX, switchY, 40, 18, 9), Gdip_DeleteBrush(brush)
-		Gdip_FillEllipse(G, brush:=Gdip_BrushCreateSolid("0xFFFEC6DF"), isSelectAll ? selectAllSwitchX+20 : selectAllSwitchX-2, switchY-2, 22, 22)
-		Gdip_TextToGraphics(G, "Select All Bees", "s14 x" selectAllSwitchX+46 " y" switchY " Near vCenter c" brush, "Comic Sans MS", 170, 20), Gdip_DeleteBrush(brush)
+		Gdip_FillEllipse(G, brush:=Gdip_BrushCreateSolid("0xFFC9A6FF"), isSelectAll ? selectAllSwitchX+20 : selectAllSwitchX-2, switchY-2, 22, 22)
+		Gdip_TextToGraphics(G, "Select All Bees", "s14 x" selectAllSwitchX+46 " y" switchY " Near vCenter c" brush, "Segoe UI", 170, 20), Gdip_DeleteBrush(brush)
 		if !isSelectAll {
 			Gdip_FillEllipse(G, brush:=Gdip_BrushCreateSolid("0xFF" . 13*2 . 14*2 . 16*2), selectAllSwitchX, switchY, 18, 18), Gdip_DeleteBrush(brush)
 			Gdip_DrawLines(G, Pen:=Gdip_CreatePen("0xFFCC0000", 2), [[selectAllSwitchX+5, switchY+5], [selectAllSwitchX+13, switchY+13]])
@@ -11496,8 +11500,8 @@ blc_mutations(*) {
 		else
 			Gdip_DrawLines(G, Pen:=Gdip_CreatePen("0xFF006600", 2), [[selectAllSwitchX+27, switchY+9], [selectAllSwitchX+30, switchY+12], [selectAllSwitchX+35, switchY+5]]), Gdip_DeletePen(Pen)
 		Gdip_FillRoundedRectanglePath(G, brush := Gdip_BrushCreateSolid("0xFF" . 13*2 . 14*2 . 16*2), mutationsSwitchX, switchY, 40, 18, 9), Gdip_DeleteBrush(brush)
-		Gdip_FillEllipse(G, brush:=Gdip_BrushCreateSolid("0xFFFEC6DF"), mutations ? mutationsSwitchX+20 : mutationsSwitchX-2, switchY-2, 22, 22)
-		Gdip_TextToGraphics(G, "Mutations", "s14 x" mutationsSwitchX+46 " y" switchY " Near vCenter c" (brush), "Comic Sans MS", 120, 20), Gdip_DeleteBrush(brush)
+		Gdip_FillEllipse(G, brush:=Gdip_BrushCreateSolid("0xFFC9A6FF"), mutations ? mutationsSwitchX+20 : mutationsSwitchX-2, switchY-2, 22, 22)
+		Gdip_TextToGraphics(G, "Mutations", "s14 x" mutationsSwitchX+46 " y" switchY " Near vCenter c" (brush), "Segoe UI", 120, 20), Gdip_DeleteBrush(brush)
 		if !mutations {
 			Gdip_FillEllipse(G, brush:= Gdip_BrushCreateSolid("0xFF" . 13*2 . 14*2 . 16*2), mutationsSwitchX, switchY, 18, 18), Gdip_DeleteBrush(brush)
 			Gdip_DrawLines(G, Pen:=Gdip_CreatePen("0xFFCC0000", 2), [[mutationsSwitchX+5, switchY+5], [mutationsSwitchX+13, switchY+13]])
@@ -11505,18 +11509,18 @@ blc_mutations(*) {
 		}
 		else
 			Gdip_DrawLines(G, Pen:=Gdip_CreatePen("0xFF006600", 2), [[mutationsSwitchX+27, switchY+9], [mutationsSwitchX+30, switchY+12], [mutationsSwitchX+35, switchY+5]]), Gdip_DeletePen(Pen)
-		Gdip_TextToGraphics(G, "Click the number boxes to set minimum values", "s11 x16 y278 c" (brush := Gdip_BrushCreateSolid("0xFFFEC6DF")), "Comic Sans MS", 320, 16), Gdip_DeleteBrush(brush)
+		Gdip_TextToGraphics(G, "Click the number boxes to set minimum values", "s11 x16 y278 c" (brush := Gdip_BrushCreateSolid("0xFFC9A6FF")), "Segoe UI", 320, 16), Gdip_DeleteBrush(brush)
 		For i, j in mutationsArr {
 			col := Mod(i-1, mutationCols), row := (i-1)//mutationCols
 			x := mutationStartX + col*mutationStepX, y := mutationStartY + row*mutationStepY
 			boxX := x+mutationBoxOffsetX, boxY := y-2
 			thresholdValue := mutationThresholdValues.Get(j.name, "")
 			Gdip_FillRoundedRectanglePath(G, brush := Gdip_BrushCreateSolid("0xFF" . 13*2 . 14*2 . 16*2), x, y, mutationToggleW, 20, 10), Gdip_DeleteBrush(brush)
-			Gdip_FillEllipse(G, brush:=Gdip_BrushCreateSolid("0xFFFEC6DF"), (%j.name% ? x+22 : x-2), y-2, 24, 24), Gdip_DeleteBrush(brush)
-			Gdip_TextToGraphics(G, j.uiText, "s13 x" x+mutationLabelOffsetX " y" y " vCenter c" (brush := Gdip_BrushCreateSolid("0xFFFEC6DF")), "Comic Sans MS", mutationLabelW, 22), Gdip_DeleteBrush(brush)
-			Gdip_FillRoundedRectanglePath(G, brush := Gdip_BrushCreateSolid((hovercontrol = j.name "MinBox") ? "0x50FEC6DF" : "0xFF262832"), boxX, boxY, mutationBoxW, 24, 7), Gdip_DeleteBrush(brush)
-			Gdip_DrawRoundedRectanglePath(G, pen := Gdip_CreatePen("0xFFFEC6DF", 1), boxX, boxY, mutationBoxW, 24, 7), Gdip_DeletePen(pen)
-			Gdip_TextToGraphics(G, (thresholdValue != "" ? thresholdValue : "-"), "s12 x" boxX " y" boxY " Center vCenter c" (brush := Gdip_BrushCreateSolid("0xFFFEC6DF")), "Comic Sans MS", mutationBoxW, 24), Gdip_DeleteBrush(brush)
+			Gdip_FillEllipse(G, brush:=Gdip_BrushCreateSolid("0xFFC9A6FF"), (%j.name% ? x+22 : x-2), y-2, 24, 24), Gdip_DeleteBrush(brush)
+			Gdip_TextToGraphics(G, j.uiText, "s13 x" x+mutationLabelOffsetX " y" y " vCenter c" (brush := Gdip_BrushCreateSolid("0xFFC9A6FF")), "Segoe UI", mutationLabelW, 22), Gdip_DeleteBrush(brush)
+			Gdip_FillRoundedRectanglePath(G, brush := Gdip_BrushCreateSolid((hovercontrol = j.name "MinBox") ? "0x50C9A6FF" : "0xFF262832"), boxX, boxY, mutationBoxW, 24, 7), Gdip_DeleteBrush(brush)
+			Gdip_DrawRoundedRectanglePath(G, pen := Gdip_CreatePen("0xFFC9A6FF", 1), boxX, boxY, mutationBoxW, 24, 7), Gdip_DeletePen(pen)
+			Gdip_TextToGraphics(G, (thresholdValue != "" ? thresholdValue : "-"), "s12 x" boxX " y" boxY " Center vCenter c" (brush := Gdip_BrushCreateSolid("0xFFC9A6FF")), "Segoe UI", mutationBoxW, 24), Gdip_DeleteBrush(brush)
 			if !%j.name% {
 				Gdip_FillEllipse(G, brush:=Gdip_BrushCreateSolid("0xFF262832"), x, y, 20, 20), Gdip_DeleteBrush(brush)
 				Gdip_DrawLines(G, Pen:=Gdip_CreatePen("0xFFCC0000", 2), [[x+6, y+6], [x+14, y+14]])
@@ -11526,14 +11530,14 @@ blc_mutations(*) {
 				Gdip_DrawLines(G, Pen:=Gdip_CreatePen("0xFF006600", 2), [[x+30, y+9], [x+33, y+12], [x+38, y+5]]), Gdip_DeletePen(Pen)
 		}
 		if !mutations
-			Gdip_FillRectangle(G, brush:=Gdip_BrushCreateSolid("0x70131416"), 12, mutationStartY-6, w-24, 132), Gdip_DeleteBrush(brush)
+			Gdip_FillRectangle(G, brush:=Gdip_BrushCreateSolid("0x7015101E"), 12, mutationStartY-6, w-24, 132), Gdip_DeleteBrush(brush)
 		if (hovercontrol = "setNeonBee")
-			Gdip_FillRoundedRectanglePath(G, brush:=Gdip_BrushCreateSolid("0x30FEC6DF"), neonButtonX, neonButtonY, neonButtonW, neonButtonH, 10), Gdip_DeleteBrush(brush)
-		Gdip_DrawRoundedRectanglePath(G, pen:=Gdip_CreatePen("0xFFFEC6DF", 3), neonButtonX, neonButtonY, neonButtonW, neonButtonH, 10), Gdip_DeletePen(pen)
-		Gdip_TextToGraphics(G, "Set Slot", "x" neonButtonX " y" neonButtonY+1 " Center vCenter s13 c" (brush:=Gdip_BrushCreateSolid("0xFFFEC6DF")), "Comic Sans MS", neonButtonW, neonButtonH), Gdip_DeleteBrush(brush)
+			Gdip_FillRoundedRectanglePath(G, brush:=Gdip_BrushCreateSolid("0x30C9A6FF"), neonButtonX, neonButtonY, neonButtonW, neonButtonH, 10), Gdip_DeleteBrush(brush)
+		Gdip_DrawRoundedRectanglePath(G, pen:=Gdip_CreatePen("0xFFC9A6FF", 3), neonButtonX, neonButtonY, neonButtonW, neonButtonH, 10), Gdip_DeletePen(pen)
+		Gdip_TextToGraphics(G, "Set Slot", "x" neonButtonX " y" neonButtonY+1 " Center vCenter s13 c" (brush:=Gdip_BrushCreateSolid("0xFFC9A6FF")), "Segoe UI", neonButtonW, neonButtonH), Gdip_DeleteBrush(brush)
 		Gdip_FillRoundedRectanglePath(G, brush:=Gdip_BrushCreateSolid("0xFF262832"), neonToggleX, neonToggleY, 40, 18, 9), Gdip_DeleteBrush(brush)
-		Gdip_FillEllipse(G, brush:=Gdip_BrushCreateSolid("0xFFFEC6DF"), autoNeon ? neonToggleX+18 : neonToggleX-2, neonToggleY-2, 22, 22)
-		Gdip_TextToGraphics(G, "Auto-Neon", "s14 x" neonToggleX+48 " y" neonToggleY " vCenter c" brush, "Comic Sans MS", 126, 20), Gdip_DeleteBrush(brush)
+		Gdip_FillEllipse(G, brush:=Gdip_BrushCreateSolid("0xFFC9A6FF"), autoNeon ? neonToggleX+18 : neonToggleX-2, neonToggleY-2, 22, 22)
+		Gdip_TextToGraphics(G, "Auto-Neon", "s14 x" neonToggleX+48 " y" neonToggleY " vCenter c" brush, "Segoe UI", 126, 20), Gdip_DeleteBrush(brush)
 		if !autoNeon {
 			Gdip_FillEllipse(G, brush:=Gdip_BrushCreateSolid("0xFF262832"), neonToggleX, neonToggleY, 18, 18), Gdip_DeleteBrush(brush)
 			Gdip_DrawLines(G, Pen:=Gdip_CreatePen("0xFFCC0000", 2), [[neonToggleX+5, neonToggleY+5], [neonToggleX+13, neonToggleY+13]])
@@ -11541,14 +11545,14 @@ blc_mutations(*) {
 		}
 		else
 			Gdip_DrawLines(G, Pen:=Gdip_CreatePen("0xFF006600", 2), [[neonToggleX+25, neonToggleY+9], [neonToggleX+28, neonToggleY+12], [neonToggleX+33, neonToggleY+5]]), Gdip_DeletePen(Pen)
-		Gdip_TextToGraphics(G, "Made by: @definetlynotray", "s9 x438 y410 c" (brush := Gdip_BrushCreateSolid("0xFF8E939A")), "Comic Sans MS", 180, 16), Gdip_DeleteBrush(brush)
-		Gdip_DrawLine(G, Pen:=Gdip_CreatePen("0xFFFEC6DF", 2), 14, separatorY, w-16, separatorY), Gdip_DeletePen(Pen)
+		Gdip_TextToGraphics(G, "Made by: @definetlynotray", "s9 x438 y410 c" (brush := Gdip_BrushCreateSolid("0xFF8E939A")), "Segoe UI", 180, 16), Gdip_DeleteBrush(brush)
+		Gdip_DrawLine(G, Pen:=Gdip_CreatePen("0xFFC9A6FF", 2), 14, separatorY, w-16, separatorY), Gdip_DeletePen(Pen)
 		; two switches for "stop on mythic" and "stop on gifted"
 		for i, j in extrasettings {
 			x := 16 + (tw:=(w-32)/extrasettings.length) * (i-1), y:=extraSettingsY
 			Gdip_FillRoundedRectanglePath(G, brush:=Gdip_BrushCreateSolid("0xFF262832"), x, y, 40, 18, 9), Gdip_DeleteBrush(brush), Gdip_DeleteBrush(brush)
-			Gdip_FillEllipse(G, brush:=Gdip_BrushCreateSolid("0xFFFEC6DF"), %j.name% ? x+18 : x-2, y-2, 22, 22)
-			Gdip_TextToGraphics(G, j.text, "s14 x" x+48 " y" y " vCenter c" brush, "Comic Sans MS", tw-12, 20), Gdip_DeleteBrush(brush)
+			Gdip_FillEllipse(G, brush:=Gdip_BrushCreateSolid("0xFFC9A6FF"), %j.name% ? x+18 : x-2, y-2, 22, 22)
+			Gdip_TextToGraphics(G, j.text, "s14 x" x+48 " y" y " vCenter c" brush, "Segoe UI", tw-12, 20), Gdip_DeleteBrush(brush)
 			if !%j.name% {
 				Gdip_FillEllipse(G, brush:=Gdip_BrushCreateSolid("0xFF262832"), x, y, 18, 18), Gdip_deleteBrush(brush)
 				Gdip_DrawLines(G, Pen:=Gdip_CreatePen("0xFFCC0000", 2), [[x+5, y+5 ], [x+13, y+13]])
@@ -11558,12 +11562,12 @@ blc_mutations(*) {
 				Gdip_DrawLines(G, Pen:=Gdip_CreatePen("0xFF006600", 2), [[x+25, y+9], [x+28, y+12], [x+33, y+5]]), Gdip_DeletePen(Pen)
 		}
 		if hovercontrol = "roll"
-			Gdip_FillRoundedRectanglePath(G, brush:=Gdip_BrushCreateSolid("0x30FEC6DF"), 14, h-48, w-68, 32, 10), Gdip_DeleteBrush(brush)
+			Gdip_FillRoundedRectanglePath(G, brush:=Gdip_BrushCreateSolid("0x30C9A6FF"), 14, h-48, w-68, 32, 10), Gdip_DeleteBrush(brush)
 		if hovercontrol = "help"
-			Gdip_FillRoundedRectanglePath(G, brush:=Gdip_BrushCreateSolid("0x30FEC6DF"), w-44, h-48, 30, 30, 10), Gdip_DeleteBrush(brush)
-		Gdip_TextToGraphics(G, "Roll!", "x14 y" h-46 " Center vCenter s15 c" (brush:=Gdip_BrushCreateSolid("0xFFFEC6DF")),"Comic Sans MS",w-68, 30)
-		Gdip_TextToGraphics(G, "?", "x" w-43 " y" h-46 " Center vCenter s15 c" brush,"Comic Sans MS",30, 30), Gdip_DeleteBrush(brush)
-		Gdip_DrawRoundedRectanglePath(G, pen:=Gdip_CreatePen("0xFFFEC6DF", 4), 14, h-48, w-68, 32, 10)
+			Gdip_FillRoundedRectanglePath(G, brush:=Gdip_BrushCreateSolid("0x30C9A6FF"), w-44, h-48, 30, 30, 10), Gdip_DeleteBrush(brush)
+		Gdip_TextToGraphics(G, "Roll!", "x14 y" h-46 " Center vCenter s15 c" (brush:=Gdip_BrushCreateSolid("0xFFC9A6FF")),"Segoe UI",w-68, 30)
+		Gdip_TextToGraphics(G, "?", "x" w-43 " y" h-46 " Center vCenter s15 c" brush,"Segoe UI",30, 30), Gdip_DeleteBrush(brush)
+		Gdip_DrawRoundedRectanglePath(G, pen:=Gdip_CreatePen("0xFFC9A6FF", 4), 14, h-48, w-68, 32, 10)
 		Gdip_DrawRoundedRectanglePath(G, pen, w-44, h-48, 30, 30, 10), Gdip_DeletePen(pen)
 		if !autojellyDebugDumped
 			DumpAutoJellyUIDebug()
@@ -11752,8 +11756,8 @@ blc_mutations(*) {
 			G := Gdip_GraphicsFromImage(pBitmap)
 			Gdip_SetSmoothingMode(G, 4)
 			Gdip_DrawImage(G, bitmaps[beeName], 0, 0, beeControlW, beeControlH)
-			Gdip_FillRoundedRectanglePath(G, brush := Gdip_BrushCreateSolid(0x18FEC6DF), 1, 1, beeControlW-2, beeControlH-2, 8), Gdip_DeleteBrush(brush)
-			Gdip_DrawRoundedRectanglePath(G, pen := Gdip_CreatePen("0xFFFEC6DF", 3), 1, 1, beeControlW-3, beeControlH-3, 8), Gdip_DeletePen(pen)
+			Gdip_FillRoundedRectanglePath(G, brush := Gdip_BrushCreateSolid(0x18C9A6FF), 1, 1, beeControlW-2, beeControlH-2, 8), Gdip_DeleteBrush(brush)
+			Gdip_DrawRoundedRectanglePath(G, pen := Gdip_CreatePen("0xFFC9A6FF", 3), 1, 1, beeControlW-3, beeControlH-3, 8), Gdip_DeletePen(pen)
 			Gdip_FillRoundedRectanglePath(G, brush := Gdip_BrushCreateSolid(0xFF4BB543), beeControlW-16, beeControlH-16, 14, 14, 4), Gdip_DeleteBrush(brush)
 			Gdip_DrawImage(G, bitmaps["check"], beeControlW-15, beeControlH-15, 12, 12)
 			Gdip_SaveBitmapToFile(pBitmap, filePath)
@@ -12421,22 +12425,22 @@ blc_mutations(*) {
 			try beeMutationGui.Destroy()
 		}
 		beeMutationGui := Gui("+AlwaysOnTop +OwnDialogs -Caption +ToolWindow +Border -DPIScale", "Bee Mutation - " beeName)
-		beeMutationGui.BackColor := "131416"
+		beeMutationGui.BackColor := "15101E"
 		popupW := 372
 		popupH := 305
-		beeMutationGui.SetFont("s9 cFEC6DF", "Comic Sans MS")
+		beeMutationGui.SetFont("s9 cC9A6FF", "Segoe UI")
 		beeMutationGui.OnEvent("Close", BeeMutationPopupClose)
-		beeMutationGui.SetFont("s9 c131416", "Comic Sans MS")
-		beeMutationGui.AddText("vbeeMutMove x0 y0 w" popupW " h30 BackgroundFEC6DF")
+		beeMutationGui.SetFont("s9 c15101E", "Segoe UI")
+		beeMutationGui.AddText("vbeeMutMove x0 y0 w" popupW " h30 BackgroundC9A6FF")
 		beeMutationGui.AddText("vbeeMutTitle x12 y6 w180 h17 BackgroundTrans", "Mutations for " beeName)
-		beeMutationGui.SetFont("s8 cB7B9BD", "Comic Sans MS")
+		beeMutationGui.SetFont("s8 cB7B9BD", "Segoe UI")
 		beeMutationGui.AddText("x12 y34 w340 h14 BackgroundTrans", "Use this panel to override the universal mutation selectors for one bee.")
 		beeMutationGui.AddText("x12 y50 w340 h14 BackgroundTrans", "Leave boxes blank to fall back to the main mutation thresholds.")
 		enabledText := BeeMutationOverrideEnabled(beeName) ? "Override enabled" : "Override disabled"
 		enabledColor := BeeMutationOverrideEnabled(beeName) ? "8ED18A" : "FF8E939A"
-		beeMutationGui.SetFont("s7 c" enabledColor, "Comic Sans MS")
+		beeMutationGui.SetFont("s7 c" enabledColor, "Segoe UI")
 		beeMutationGui.AddText("vbeeMutStatus x242 y6 w110 h14 Right BackgroundTrans", enabledText)
-		beeMutationGui.SetFont("s9 cFEC6DF", "Comic Sans MS")
+		beeMutationGui.SetFont("s9 cC9A6FF", "Segoe UI")
 		section := BeeMutationSectionName(beeName)
 		for _, mutation in mutationsArr {
 			col := Mod(A_Index-1, 2)
@@ -12448,7 +12452,7 @@ blc_mutations(*) {
 			threshold := IniRead(".\settings\mutations.ini", section, mutation.name "Min", mutationThresholdValues.Get(mutation.name, ""))
 			chk := beeMutationGui.AddCheckBox("v" ctrlBase " x" x " y" y " w16 h16")
 			chk.Value := checked
-			beeMutationGui.AddText("x" x+22 " y" y-1 " w100 h16 cFEC6DF BackgroundTrans", mutation.uiText)
+			beeMutationGui.AddText("x" x+22 " y" y-1 " w100 h16 cC9A6FF BackgroundTrans", mutation.uiText)
 			edit := beeMutationGui.AddEdit("v" ctrlBase "Min x" x+122 " y" y-5 " w44 h20 Center")
 			edit.Text := threshold
 			StyleBeeMutationEdit(edit)
@@ -12524,7 +12528,7 @@ blc_mutations(*) {
 			return 0
 		if !beeMutationEditBrush
 			beeMutationEditBrush := DllCall("gdi32\CreateSolidBrush", "uint", 0x00262332, "ptr")
-		DllCall("SetTextColor", "ptr", wParam, "int", 0x00FEC6DF)
+		DllCall("SetTextColor", "ptr", wParam, "int", 0x00FFA6C9)
 		DllCall("SetBkColor", "ptr", wParam, "int", 0x00262332)
 		return beeMutationEditBrush
 	}
