@@ -28,3 +28,7 @@ La fenêtre dispose maintenant d'une barre de navigation violette à gauche qui 
 ### Éditeur Gather (nouvelle étape)
 
 Cliquez sur **Gather** dans la barre violette pour ouvrir le nouvel éditeur. Choisissez Field 1, 2 ou 3, modifiez les options et cliquez **Apply changes** avant de changer de champ. L'éditeur appelle les fonctions de sauvegarde du macro existant. **Advanced Gather settings** ouvre l'onglet d'origine pour les autres options. Les modifications sont bloquées lorsque le champ d'origine est verrouillé. Cette fenêtre et les autres pages restent à valider sous Windows ; la refonte de l'ensemble de l'interface n'est pas terminée.
+
+### Nouvelle disposition générale
+
+La fenêtre principale est agrandie, tous les onglets existants utilisent la même zone de contenu redimensionnée, et les boutons Start/Pause/Stop/Config sont placés en bas de la barre violette. Les contrôles d'origine et leurs fonctions sont conservés. Ce redimensionnement est expérimental : vérifiez notamment que les contrôles ne se chevauchent pas, que les champs et flèches restent utilisables, et que les onglets Extensions et Advanced s'affichent correctement. Les contrôles eux-mêmes et les fenêtres secondaires n'ont pas encore tous le style sombre de la maquette.

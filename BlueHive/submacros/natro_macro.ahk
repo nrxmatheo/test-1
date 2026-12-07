@@ -2444,10 +2444,10 @@ nm_AutoUpdateHandler(req)
 		{
 			MainGui["ImageUpdateLink"].Visible := 1
 			VersionWidth += 16
-			MainGui["VersionText"].Move(654 - VersionWidth), MainGui["VersionText"].Redraw()
-			MainGui["ImageGitHubLink"].Move(654 - VersionWidth - 23), MainGui["ImageGitHubLink"].Redraw()
-			MainGui["ImageDiscordLink"].Move(654 - VersionWidth - 48), MainGui["ImageDiscordLink"].Redraw()
-			try MainGui["SecretButton"].Move(654-VersionWidth-104), MainGui["SecretButton"].Redraw()
+			MainGui["VersionText"].Move(807 - VersionWidth), MainGui["VersionText"].Redraw()
+			MainGui["ImageGitHubLink"].Move(807 - VersionWidth - 23), MainGui["ImageGitHubLink"].Redraw()
+			MainGui["ImageDiscordLink"].Move(807 - VersionWidth - 48), MainGui["ImageDiscordLink"].Redraw()
+			try MainGui["SecretButton"].Move(807-VersionWidth-104), MainGui["SecretButton"].Redraw()
 
 			if (LatestVer != IgnoreUpdateVersion)
 				nm_AutoUpdateGUI()
@@ -2601,7 +2601,7 @@ nm_MajorUpdateHelp(*)
 OnExit(GetOut)
 MainGui := Gui((AlwaysOnTop ? "+AlwaysOnTop " : "") "+Border +OwnDialogs", "Blue Hive Service On Top (Loading 0%)")
 WinSetTransparent 255-floor(GuiTransparency*2.55), MainGui
-MainGui.Show("x" GuiX " y" GuiY " w660 h310")
+MainGui.Show("x" GuiX " y" GuiY " w835 h510")
 SetLoadingProgress(percent) => MainGui.Title := "Blue Hive Service On Top (Loading " Round(percent) "%)"
 MainGui.OnEvent("Close", (*) => ExitApp())
 MainGui.SetFont("s8 cDefault Norm", "Tahoma")
@@ -3657,7 +3657,9 @@ bh_ShiftNewControls() {
         if bh_shiftedControls.Has(hwnd)
             continue
         ctrl.GetPos(&x, &y, &w, &h)
-        ctrl.Move(x + 160, y, w, h)
+        ; Preserve the original control instances and their handlers while
+        ; giving every tab the same larger content area.
+        ctrl.Move(Round(190 + x * 1.25), Round(40 + y * 1.45), Max(1, Round(w * 1.25)), Max(1, Round(h * 1.25)))
         bh_shiftedControls[hwnd] := true
     }
 }
@@ -3666,26 +3668,33 @@ bh_CreateSidebar() {
     global MainGui, TabCtrl, bh_shiftedControls
     TabCtrl.UseTab()
     bh_ShiftNewControls()
+    ; The three macro buttons remain the original clickable controls.
+    MainGui["StartButton"].Move(14, 412, 150, 24)
+    MainGui["PauseButton"].Move(14, 440, 72, 24)
+    MainGui["StopButton"].Move(92, 440, 72, 24)
+    MainGui["PresetGUI"].Move(14, 470, 150, 24)
     MainGui.SetFont("s9 cEEE7FF Norm", "Segoe UI")
-    MainGui.Add("Text", "x0 y0 w155 h310 Background1B1030")
+    MainGui.Add("Text", "x0 y0 w178 h400 Background1B1030")
     MainGui.SetFont("s13 cFFFFFF Bold", "Segoe UI")
-    MainGui.Add("Text", "x14 y12 w135 h24 Background1B1030", "Blue Hive")
+    MainGui.Add("Text", "x14 y12 w150 h24 Background1B1030", "Blue Hive")
     MainGui.SetFont("s8 cC7A1FF Norm", "Segoe UI")
-    MainGui.Add("Text", "x15 y37 w135 h18 Background1B1030", "SERVICE ON TOP")
+    MainGui.Add("Text", "x15 y37 w150 h18 Background1B1030", "SERVICE ON TOP")
     MainGui.SetFont("s9 cEEE7FF Norm", "Segoe UI")
     entries := [["Gather", "Gather"], ["Collect / Kill", "Collect/Kill"],
         ["Boost", "Boost"], ["Quests", "Quests"], ["Planters", "Planters"],
         ["Status", "Status"], ["Settings", "Settings"], ["Misc", "Misc"],
         ["Extensions", "Extensions"], ["Credits", "Credits"]]
     for index, entry in entries {
-        label := MainGui.Add("Text", "x10 y" (57 + (index - 1) * 21) " w135 h20 Background30204D +0x200", "  " entry[1])
+        label := MainGui.Add("Text", "x10 y" (60 + (index - 1) * 27) " w155 h25 Background30204D +0x200", "  " entry[1])
         if (entry[2] = "Gather")
             label.OnEvent("Click", bh_OpenGather)
         else
             label.OnEvent("Click", bh_SelectTab.Bind(entry[2]))
     }
-    config := MainGui.Add("Text", "x10 y270 w135 h23 Background6834A2 +0x200 Center", "CONFIGS")
+    config := MainGui.Add("Text", "x10 y338 w155 h26 Background6834A2 +0x200 Center", "CONFIGS")
     config.OnEvent("Click", bh_OpenConfigs)
+    MainGui.SetFont("s13 c513277 Bold", "Segoe UI")
+    MainGui.Add("Text", "x192 y8 w550 h27 vBHPageTitle", "Gather")
     ; Record the sidebar so that a later Advanced tab creation only moves new
     ; legacy controls, never the sidebar itself.
     for hwnd, ctrl in MainGui
@@ -3694,8 +3703,9 @@ bh_CreateSidebar() {
 }
 
 bh_SelectTab(name, *) {
-    global TabCtrl
+    global MainGui, TabCtrl
     try TabCtrl.Choose(name)
+    try MainGui["BHPageTitle"].Text := name
 }
 
 bh_OpenConfigs(*) {
@@ -3708,6 +3718,7 @@ bh_OpenConfigs(*) {
 ; truth. The original Gather tab remains available for advanced settings.
 bh_OpenGather(*) {
     global MainGui, fieldnamelist, patternlist, bh_GatherGui, bh_GatherSlot
+    try MainGui["BHPageTitle"].Text := "Gather"
     if IsSet(bh_GatherGui) && IsObject(bh_GatherGui)
         try bh_GatherGui.Destroy()
     if !IsSet(bh_GatherSlot)
@@ -13398,7 +13409,7 @@ nm_selectTestPath(GuiCtrl, *){
 			}
 		}
 		MainGui["Test" i "Text"].Text := str
-		MainGui["Test" i "Text"].Move(, (((nl = 1) ? 50 : 56) + 32 * i), , ((nl = 1) ? 28 : 14))
+		MainGui["Test" i "Text"].Move(, Round(40 + (((nl = 1) ? 50 : 56) + 32 * i) * 1.45), , Round(((nl = 1) ? 28 : 14) * 1.25))
 	}
 	else if path
 		MsgBox "You must select an .ahk file!", "Select Path/Pattern", 0x40030 " T20 Owner" MainGui.Hwnd
