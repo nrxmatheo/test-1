@@ -5588,6 +5588,7 @@ nm_MemoryMatchOptions(*){
 		MMGui.Add("CheckBox", "xs+" 8+(A_Index-1)//13*120 " ys+" 57+Mod(A_Index-1,13)*16 " w13 h13 v" item " Check3 Checked" ((%item%MatchIgnore = 0) ? 0 : (%item%MatchIgnore = data.games) ? 1 : -1)).OnEvent("Click", MatchIgnoreCheck)
 		MMGui.Add("Button", "x+2 yp-1 w" TextExtent(data.name, TextCtrl)+8 " h15 v" item "Button", data.name).OnEvent("Click", MatchIgnoreButton)
 	}
+	bh_ThemeSecondary(MMGui)
 	MMGui.Show("w360 h330")
 
 	MatchIgnoreCheck(GuiCtrl, *) {
@@ -5615,6 +5616,7 @@ nm_MemoryMatchOptions(*){
 			bit := MemoryMatchGames[game].bit, MatchIgnoreGui.Add("CheckBox", "x+1 y36 v" game " Disabled" (MemoryMatch[item].games & bit = 0) " Checked" (%item%MatchIgnore & bit > 0), game).OnEvent("Click", MatchIgnoreGameCheck)
 		MatchIgnoreGui.Add("Text", "x6 y4 w275 Center", "Choose the Memory Match games you want to ignore " MemoryMatch[item].name " for:")
 		WinGetPos(&x, &y, , , GuiCtrl)
+		bh_ThemeSecondary(MatchIgnoreGui)
 		MatchIgnoreGui.Show("x" x-112 " y" y-82 " w275 h44")
 
 		MatchIgnoreGameCheck(GuiCtrl, *) {
@@ -6268,6 +6270,7 @@ nm_BoostedFieldSelectButton(*){
 	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vStrawberryBoosterCheck Checked" StrawberryBoosterCheck, "Strawberry")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
 	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vRoseBoosterCheck Checked" RoseBoosterCheck, "Rose")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
 	(GuiCtrl := BoostedFieldSelectGui.Add("CheckBox", "xp yp+14 vPepperBoosterCheck Checked" PepperBoosterCheck, "Pepper")).Section := "Boost", GuiCtrl.OnEvent("Click", nm_saveConfig)
+	bh_ThemeSecondary(BoostedFieldSelectGui)
 	BoostedFieldSelectGui.Show("w335 h175")
 }
 nm_coconutBoosterCheck(*){
@@ -6348,6 +6351,7 @@ nm_autoFieldBoostGui(*){
 	AFBGui.Add("Text", "x185 y136 +BackgroundTrans", "Deactivate Field Boosting After:")
 	(GuiCtrl := AFBGui.Add("Edit", "x255 y152 w45 h20 limit6 Number vAFBHoursLimit Disabled" (!AFBHoursLimitEnable), AFBHoursLimit)).Section := "Boost", GuiCtrl.OnEvent("Change", nm_saveConfig)
 	;AFBGui.Add("Text", "x5 y123 +BackgroundTrans", "________________________________________________________")
+	bh_ThemeSecondary(AFBGui)
 	AFBGui.Show("w360 h170")
 }
 nm_AFBHelpButton(*){
@@ -8058,6 +8062,7 @@ nm_ResetFieldDefaultGUI(*){
 	hBM := Gdip_CreateHBITMAPFromBitmap(bitmaps["allfields"])
 	FieldDefaultGui.Add("Picture", "x" x " y" y " w100 h20", "HBITMAP:*" hBM).OnEvent("Click", nm_ResetAllFieldDefaults)
 	DllCall("DeleteObject", "ptr", hBM)
+	bh_ThemeSecondary(FieldDefaultGui)
 	FieldDefaultGui.Show("w330 h132")
 }
 nm_ResetFieldDefault(GuiCtrl, *){
@@ -9616,6 +9621,8 @@ nm_BSSCalculators(*){
 	CalculatorsGui.Add("Button", "xp yp+35 wp hp", "Beequip Chances").OnEvent("Click", nm_BeequipChancesButton)
 	CalculatorsGui.Add("Text", "x10 yp+35 wp cGray BackgroundTrans Wrap", "Credits to SP and gyhkijffk for these calculators!")
 
+	bh_ThemeSecondary(CalculatorsGui)
+
 	CalculatorsGui.Show("Autosize Center")
 }
 nm_TicketShopCalculatorButton(*) => Run("https://docs.google.com/spreadsheets/d/1_5JP_9uZUv7PUqjL76T5orEA3MIHe4R8gLu27L8KJ-A/")
@@ -9649,6 +9656,7 @@ nm_AutoClickerButton(*)
 	AutoClickerGui.Add("Edit", "x104 y59 w57 h18 Number Limit4", ClickDuration).OnEvent("Change", (*) => nm_saveConfig(GuiCtrlDuration))
 	(GuiCtrlDuration := AutoClickerGui.Add("UpDown", "vClickDuration Range0-9999", ClickDuration)).Section := "Settings", GuiCtrlDuration.OnEvent("Change", nm_saveConfig)
 	AutoClickerGui.Add("Button", "x45 y88 w80 h20", "Start (" AutoClickerHotkey ")").OnEvent("Click", nm_StartAutoClicker)
+	bh_ThemeSecondary(AutoClickerGui)
 	AutoClickerGui.Show("w160 h104")
 	nm_StartAutoClicker(*){
 		GuiClose()
@@ -9697,6 +9705,8 @@ nm_HotkeyGUI(*){
 	HotkeyGui.Add("GroupBox", "x5 yp+22 w190 h34", "Settings")
 	HotkeyGui.SetFont("Norm")
 	(GuiCtrl := HotkeyGui.Add("CheckBox", "x10 yp+16 vShowOnPause Checked" ShowOnPause, "Show Natro on Pause")).Section := "Settings", GuiCtrl.OnEvent("Click", nm_saveConfig)
+
+	bh_ThemeSecondary(HotkeyGui)
 
 	HotkeyGui.Show("w190 h190")
 }
@@ -9784,6 +9794,7 @@ nm_DebugLogGUI(*){
 	DebugLogGui.Add("CheckBox", "x10 y6 vDebugLogEnabled Checked" DebugLogEnabled, "Enable Debug Logging").OnEvent("Click", nm_DebugLogCheck)
 	DebugLogGui.Add("Button", "xp+140 y5 h16", "Go To File").OnEvent("Click", (*) => Run('explorer.exe /e, /n, /select,"' A_WorkingDir '\settings\debug_log.txt"'))
 	DebugLogGui.Add("Button", "x10 yp+20 hp w200", "Copy Logs (" DebugHotkey ")").OnEvent("Click", nm_copyDebugLog)
+	bh_ThemeSecondary(DebugLogGui)
 	DebugLogGui.Show("w210 h36")
 }
 nm_DebugLogCheck(*){
@@ -10636,6 +10647,8 @@ nm_PresetCycleGUI(*) {
 		PresetCycleGui.Add("Button", "x18 y167 w95 h22 vPresetCycleSave", "Save / Apply").OnEvent("Click", nm_PresetCycleSave)
 		PresetCycleGui.Add("Button", "x120 y167 w85 h22 vPresetCycleApplyNow", "Apply Now").OnEvent("Click", nm_PresetCycleApplyNow)
 
+		bh_ThemeSecondary(PresetCycleGui)
+
 		PresetCycleGui.Show("w388 h198")
 		nm_PresetCycleSyncGui()
 	} catch as err {
@@ -10935,6 +10948,8 @@ nm_AutoStartManager(*){
 	ASMGui.Add("Text", "vDelayText x+0 yp w50 +Center", "0s")
 	ASMGui.Add("UpDown", "vDelayDuration x+0 yp-1 w10 h16 -16 Range0-3599", 0).OnEvent("Change", ChangeDelay)
 
+	bh_ThemeSecondary(ASMGui)
+
 	ASMGui.Show("w" w-10 " h" h-10)
 }
 ChangeDelay(*)
@@ -11009,6 +11024,7 @@ nm_NightAnnouncementGUI(*){
 	NightGui.Add("Edit", "x170 y21 w115 h18 vNightAnnouncementPingID Disabled" (NightAnnouncementCheck = 0), NightAnnouncementPingID).OnEvent("Change", nm_saveNightAnnouncementPingID)
 	NightGui.Add("Text", "x15 y45", "Webhook:")
 	NightGui.Add("Edit", "x67 y43 w218 h18 vNightAnnouncementWebhook Disabled" (NightAnnouncementCheck = 0), NightAnnouncementWebhook).OnEvent("Change", nm_saveNightAnnouncementWebhook)
+	bh_ThemeSecondary(NightGui)
 	NightGui.Show("w290 h62")
 }
 nm_NightAnnouncementCheck(*){
@@ -13899,6 +13915,7 @@ robloxFPSGui(*) {
 	fpsUnlockerGui.AddUpDown("vUWPFPSCount Range15-1000 Disabled", 60)
 	fpsUnlockerGui.AddButton("vApply x5 yp+20 w140 Disabled","Apply").OnEvent("Click", (*) => WriteFPSCounts())
 	fpsUnlockerGui.Add("Button", "xp+140 yp w12", "?").OnEvent("Click", nm_FPSUnlockerHelp)
+	bh_ThemeSecondary(fpsUnlockerGui)
 	uwpxml := webxml := ""
 	uwpfps := webfps := 60
 	for robloxtype in [RobloxTypes.Web, RobloxTypes.UWP] {

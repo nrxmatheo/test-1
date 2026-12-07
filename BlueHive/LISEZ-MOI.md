@@ -6,7 +6,7 @@ Ce dossier contient uniquement le fichier modifié, pas une installation complè
 
 1. Décompressez l'archive `natro patch 07 12 2026.zip` dans un dossier.
 2. Fermez complètement le macro et sauvegardez votre dossier et vos réglages.
-3. Copiez `submacros/natro_macro.ahk` de ce dossier BlueHive par-dessus le fichier du même nom dans le dossier décompressé.
+3. Copiez `submacros/natro_macro.ahk` et les fichiers du dossier `Extensions` de ce dossier BlueHive par-dessus ceux du dossier décompressé. L’archive `BlueHive-a-tester.zip` contient déjà ces fichiers et peut être décompressée directement.
 4. Lancez `START.bat`.
 
 ## Configurations
@@ -36,3 +36,7 @@ La fenêtre principale est agrandie, tous les onglets existants utilisent la mê
 ### Palette sombre
 
 La zone principale, les libellés et contrôles pris en charge, ainsi que les fenêtres Config et Gather rapide utilisent une palette sombre violette. Les listes et boutons natifs Windows peuvent conserver leur style système. Les autres fenêtres secondaires ne sont pas encore toutes adaptées. Le rendu, l'ordre des éléments et l'accessibilité restent à vérifier sous Windows.
+
+### Fenêtres supplémentaires
+
+La palette sombre est aussi appliquée aux fenêtres natives de réglages supplémentaires et aux fenêtres des extensions Field Following, Reconnect Sync et Mondo Hop. Les outils utilisant leur propre dessin (notamment Auto-Jelly, Discord et StatMonitor), ainsi que certains boutons et listes Windows, conservent leur rendu existant. La refonte complète fidèle à la maquette n’est pas encore achevée ; cette version reste non validée sous Windows.
