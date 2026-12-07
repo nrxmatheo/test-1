@@ -1,0 +1,26 @@
+# Blue Hive Service On Top — première version
+
+Ce dossier contient uniquement le fichier modifié, pas une installation complète.
+
+## Installation (Windows)
+
+1. Décompressez l'archive `natro patch 07 12 2026.zip` dans un dossier.
+2. Fermez complètement le macro et sauvegardez votre dossier et vos réglages.
+3. Copiez `submacros/natro_macro.ahk` de ce dossier BlueHive par-dessus le fichier du même nom dans le dossier décompressé.
+4. Lancez `START.bat`.
+
+## Configurations
+
+Le bouton **Config** ouvre les presets. Entrez un nom et cliquez **Create New** : le fichier `.ini` est enregistré dans le dossier `Configs` à la racine du macro. Envoyez ce fichier à une personne qui utilise la même version ; elle peut le placer dans son propre dossier `Configs`, puis le sélectionner et cliquer **Load Preset**. Fermez et rouvrez la fenêtre Config pour actualiser la liste. Le bouton Export copie également une version filtrée du fichier dans le presse-papiers.
+
+La création filtre notamment les liens, les clés de serveurs privés et les données Discord ; la section Status entière est exclue par prudence. Lors du chargement, ces données ne remplacent pas les valeurs locales. Les extensions non standard peuvent stocker des données sous des noms inattendus : **vérifiez le contenu du fichier avant tout partage**. Les réglages non sélectionnés dans la fenêtre Config ne sont pas enregistrés.
+
+Les anciens presets restent dans `settings/presets` : ils ne sont pas migrés automatiquement et peuvent contenir des informations privées. Ne les partagez pas directement.
+
+## État
+
+Le titre et le système de configs sont une première étape. L'interface n'a pas encore été refaite dans le style de la capture. Cette version n'a pas pu être exécutée ni validée sous Windows dans cet environnement ; faites un essai sur une copie avant utilisation.
+
+## Interface à tester
+
+La fenêtre dispose maintenant d'une barre de navigation violette à gauche qui ouvre les onglets existants ; les boutons du macro et tous les réglages existants restent dans le panneau principal. C'est une adaptation fonctionnelle progressive, **pas encore une reproduction complète de la maquette** : les contrôles Windows du panneau principal et les fenêtres secondaires conservent leur apparence d'origine. Vérifiez notamment la navigation, les champs, les raccourcis F1/F2/F3, les Extensions, l'onglet Advanced et la sauvegarde/chargement des configs.
